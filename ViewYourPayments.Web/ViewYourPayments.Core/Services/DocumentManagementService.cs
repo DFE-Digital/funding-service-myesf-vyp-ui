@@ -11,7 +11,7 @@ namespace ViewYourPayments.Core.Services
             if (records == null) return Array.Empty<byte>();
             using var memoryStream = new MemoryStream();
             using var streamWriter = new StreamWriter(memoryStream);
-            using var csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture);
+            using var csvWriter = CsvWriter.Create(streamWriter, new CsvWriterOptions { FormatProvider = CultureInfo.InvariantCulture});
             csvWriter.WriteRecords(records);
             streamWriter.Flush();
             return memoryStream.ToArray();
