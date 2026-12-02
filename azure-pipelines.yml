@@ -9,7 +9,7 @@ trigger:
 pr: none
 
 pool:
-  vmImage: windows-latest
+  vmImage: windows-2025-vs2026
 
 name: $(Build.BuildId)
 
@@ -109,12 +109,13 @@ stages:
         platform: $(BuildPlatform)
         configuration: $(BuildConfiguration)
     # Step 6 - Run unit tests and filter by category
-    - task: VSTest@2
+    - task: VSTest@3
       displayName: Run unit tests
       inputs:
         platform: $(buildPlatform)
         configuration: $(buildConfiguration)
         testSelector: testAssemblies
+        vsTestVersion: '18.0'
         codeCoverageEnabled: True
 
 # Stage 3 - Publish stage: This stage publishes the build artifact to be deployed in the release pipelines
