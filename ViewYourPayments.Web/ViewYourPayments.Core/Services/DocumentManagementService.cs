@@ -1,19 +1,16 @@
-﻿using CsvHelper;
-using System.Globalization;
+﻿using CsvHelper.Linq;
 using ViewYourPayments.Core.Interfaces.Services;
 
 namespace ViewYourPayments.Core.Services
 {
     public class DocumentManagementService : IDocumentManagementService
     {
-        public byte[] TransformRecordsToCsvBytes(IEnumerable<object> records)
+        public byte[] TransformRecordsToCsvBytes<T>(IEnumerable<T> records)
         {
-            if (records == null) return Array.Empty<byte>();
+            if (records == null) return [];
             using var memoryStream = new MemoryStream();
-            using var streamWriter = new StreamWriter(memoryStream);
-            using var csvWriter = CsvWriter.Create(streamWriter, new CsvWriterOptions { FormatProvider = CultureInfo.InvariantCulture});
-            csvWriter.WriteRecords(records);
-            streamWriter.Flush();
+            records.WriteCsv(memoryStream);
+
             return memoryStream.ToArray();
         }
     }

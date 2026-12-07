@@ -10,6 +10,6 @@
         /// </summary>
         /// <param name="records"></param>
         /// <returns></returns>
-        byte[] TransformRecordsToCsvBytes(IEnumerable<object> records);
+        byte[] TransformRecordsToCsvBytes<T>(IEnumerable<T> records);
     }
 }
